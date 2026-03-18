@@ -1538,64 +1538,17 @@
   });
 
   // Download CV functionality
-  document.getElementById('downloadCvBtn').addEventListener('click', function(e) {
-    e.preventDefault();
-    // Create a simple PDF-like download
-    const cvContent = `SIVARAMAKRISHNAN R
-Zoho Developer & Web Engineer
-+91 8098116704 | sivaraman2904@gmail.com
+ document.getElementById('downloadCvBtn').addEventListener('click', function(e) {
+  e.preventDefault();
 
-PROFESSIONAL SUMMARY
-Computer Science Engineering graduate with hands-on expertise in Zoho Creator, Deluge scripting, and full-stack web development. Currently working at Aardhraa Technologies as Associate Engineer Intern.
+  const link = document.createElement('a');
+  link.href = './SIVARAMAKRISHNAN R-Resume.pdf'; // unga file path
+  link.download = 'Sivaramakrishnan_R_Resume.pdf';
 
-EXPERIENCE
-Associate Engineer Intern - Aardhraa Technologies (Dec 2025 - Present)
-- Developing business applications using Zoho Creator
-- Custom Deluge scripting for workflow automation
-- Designing scalable data models and form validations
-
-ZOHO Developer Trainee - Zappyworks Software Solutions (Jul 2025 - Nov 2025)
-- Completed intensive hands-on training in software development
-- Frontend and low-code application development
-- Corporate training and professional development
-
-EDUCATION
-B.E. Computer Science Engineering - Cape Institute of Technology (2021-2025)
-CGPA: 8.0/10.0
-
-TECHNICAL SKILLS
-- Zoho Creator: Expert
-- Deluge Scripting: Expert
-- JavaScript: Intermediate
-- HTML5/CSS3: Intermediate
-- REST APIs: Advanced
-- Database Management: Intermediate
-- Power BI: Intermediate
-- Git/GitHub: Intermediate
-
-KEY PROJECTS
-1. Policy Bazaar - Asset Management System
-   Enterprise-scale platform with automated invoice generation and REST API integration
-
-2. CraveHub - Food Delivery System
-   End-to-end delivery management with payment integration
-
-3. IndoFast - EV Ticket Management
-   Customer support system with analytics dashboards
-
-4. Mom Nest - Pregnancy Care HMS
-   Hospital management with appointment scheduling and medical records`;
-
-    const blob = new Blob([cvContent], { type: 'text/plain' });
-    const url = window.URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'Sivaramakrishnan_R_CV.txt';
-    document.body.appendChild(a);
-    a.click();
-    window.URL.revokeObjectURL(url);
-    document.body.removeChild(a);
-  });
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+});
 
   // Form validation and submission
   const contactForm = document.getElementById('contactForm');
